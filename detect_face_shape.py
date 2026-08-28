@@ -17,23 +17,16 @@ def dist(p1, p2):
 
 
 def classify_face_shape(length, forehead, cheek, jaw):
-    r = length / max(cheek, 1e-6)
-    jc = jaw / max(cheek, 1e-6)
-    fh = forehead / max(cheek, 1e-6)
-    if r > 1.5 and jc >= 0.9:
-        return "Rectangular / Oblong"
-    if r > 1.5:
-        return "Oval (long)"
-    if jc < 0.75 and fh >= 0.95:
-        return "Heart"
-    if cheek > forehead and cheek > jaw and r > 1.3:
-        return "Diamond"
-    if jaw > forehead:
-        return "Triangle (pear)"
-    if r < 1.2 and jc >= 0.9:
-        return "Square"
-    if r < 1.2:
-        return "Round"
+    r = length / max(cheek, 1e-6)          # face length / cheek width
+    jc = jaw / max(cheek, 1e-6)            # jaw / cheek
+    fh = forehead / max(cheek, 1e-6)       # forehead / cheek
+    if jc < 0.75 and fh >= 0.95:  return "Heart"
+    if cheek > forehead and cheek > jaw and jc < 0.85: return "Diamond"
+    if jaw > forehead:            return "Triangle (pear)"
+    if r >= 1.5 and jc >= 0.9:    return "Rectangular / Oblong"
+    if r >= 1.4:                  return "Oval (long)"
+    if r < 1.2 and jc >= 0.9:     return "Square"
+    if r < 1.2:                   return "Round"
     return "Oval"
 
 
